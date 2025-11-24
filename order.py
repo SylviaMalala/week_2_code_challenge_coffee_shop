@@ -1,5 +1,5 @@
 class Order:
-    _all_orders = []  # class-level list to keep track of all orders
+    _all_orders = []
 
     def __init__(self, customer, coffee, price: float):
         self.customer = customer

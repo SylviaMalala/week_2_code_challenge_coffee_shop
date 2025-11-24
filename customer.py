@@ -1,8 +1,9 @@
 from order import Order
 
+
 class Customer:
     def __init__(self, name: str):
-        self.name = name  # validated via property
+        self.name = name
 
     @property
     def name(self):
@@ -17,21 +18,16 @@ class Customer:
         self._name = value
 
     def orders(self):
-        # Return all orders placed by this customer
         return [order for order in Order.all_orders() if order.customer == self]
 
     def coffees(self):
-        # Return unique Coffee instances ordered by this customer
         return list({order.coffee for order in self.orders()})
 
     def create_order(self, coffee, price):
-        # Creates an order for this customer
         return Order(self, coffee, price)
 
     @classmethod
     def most_aficionado(cls, coffee):
-        # Return customer who spent the most on the given coffee
-        # if none, return None
         from collections import defaultdict
 
         spending = defaultdict(float)
@@ -42,6 +38,5 @@ class Customer:
         if not spending:
             return None
 
-        # max by spending amount
         top_customer = max(spending, key=spending.get)
         return top_customer
